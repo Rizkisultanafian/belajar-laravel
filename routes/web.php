@@ -197,3 +197,5 @@ Route::prefix('laporan')->group(function () {
 Route::get('/kontak', function () {
     return view('kontak');
 });
+
+Route::get('/tentang', function () { return "Portal Akademik Versi 1.1"; });
