@@ -16,9 +16,9 @@
 <body>
 <div class="card">
     <h2>Kontak Kampus</h2>
-    <div class="row"><span class="label">Alamat</span>: Jl. Pendidikan Raya No. 10, Tangerang Selatan, Banten</div>
-    <div class="row"><span class="label">Telepon</span>: (021) 1234-5678</div>
-    <div class="row"><span class="label">Email</span>: info@kampus.ac.id</div>
+    <div class="row"><span class="label">Alamat</span>: Jl. Puspitek, Buaran, Pamulang, South Tangerang City, Banten 15310, Indonesia</div>
+    <div class="row"><span class="label">Telepon</span>: +62217412566</div>
+    <div class="row"><span class="label">Email</span>: humas@unpam.ac.id</div>
     <a href="{{ url('/') }}" class="btn">&laquo; Kembali ke Beranda</a>
 </div>
 </body>
