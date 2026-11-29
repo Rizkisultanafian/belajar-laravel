@@ -30,6 +30,7 @@
         <a href="{{ url('/laboratorium') }}" class="{{ $filter_aktif === 'semua' ? 'aktif' : '' }}">Semua Lab</a>
         <a href="{{ url('/laboratorium/status/tersedia') }}" class="{{ $filter_aktif === 'tersedia' ? 'aktif' : '' }}">Tersedia</a>
         <a href="{{ url('/laboratorium/status/maintenance') }}" class="{{ $filter_aktif === 'maintenance' ? 'aktif' : '' }}">Maintenance</a>
+        <a href="{{ url('/laboratorium/laporan') }}">Laporan Inventaris</a>
     </div>
 
     <div class="info-box">
