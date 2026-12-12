@@ -58,6 +58,12 @@
  
     <script> 
         const API_URL = '/api/mahasiswa'; 
+
+        function esc(teks) {
+            const d = document.createElement('div');
+            d.textContent = teks;
+            return d.innerHTML;
+        }
  
         function tampilkanPesan(teks, sukses = true) { 
             const box = document.getElementById('kotakPesan'); 
@@ -81,10 +87,10 @@
             json.data.forEach(mhs => { 
                 tbody.innerHTML += ` 
                     <tr> 
-                        <td>${mhs.nim}</td> 
-                        <td>${mhs.nama}</td> 
-                        <td>${mhs.jurusan}</td> 
-                        <td>${mhs.ipk}</td> 
+                        <td>${esc(mhs.nim)}</td>
+                        <td>${esc(mhs.nama)}</td>
+                        <td>${esc(mhs.jurusan)}</td>
+                        <td>${esc(mhs.ipk)}</td> 
                         <td> 
                             <button class="btn-hapus" onclick="hapusViaApi(${mhs.id})">Hapus (DELETE)</button> 
                         </td> 

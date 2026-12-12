@@ -9,6 +9,8 @@ use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\LabRasioController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LaporanLabController;
+use App\Http\Controllers\KeamananController;
+
 
 Route::get('/', function () { 
     return view('welcome'); 
@@ -28,15 +30,15 @@ Route::get('/info-kampus', function () {
 });
 
 Route::get('/mahasiswa/{nama}', function ($nama) {
-    return "Halo, ini adalah halaman profil mahasiswa bernama: <b>" . $nama . "</b>";
+    return "Halo, ini adalah halaman profil mahasiswa bernama: <b>" . e($nama) . "</b>";
 });
 
 Route::get('/nilai/{matkul}/{skor}', function ($matkul, $skor) {
-    return "Mata Kuliah: <b>" . $matkul . "</b> <br> Nilai Akhir: <b>" . $skor . "</b>";
+    return "Mata Kuliah: <b>" . e($matkul) . "</b> <br> Nilai Akhir: <b>" . e($skor) . "</b>";
 });
 
 Route::get('/katalog/{kategori?}', function ($kategori = 'Semua Kategori Barang') {
-    return "Menampilkan daftar produk untuk kategori: <b>" . $kategori . "</b>";
+    return "Menampilkan daftar produk untuk kategori: <b>" . e($kategori) . "</b>";
 });
 
 Route::get('/cek-nim/{nim}', function ($nim) {
@@ -82,7 +84,7 @@ Route::prefix('perpustakaan')->group(function () {
     Route::get('/buku/{judul}', function ($judul) {
         $judul_rapi = str_replace('-', ' ', $judul);
         return "<h2>Detail Informasi Buku</h2>
-                <p>Judul Buku yang Anda pilih: <b>" . $judul_rapi . "</b></p>
+                <p>Judul Buku yang Anda pilih: <b>" . e($judul_rapi) . "</b></p>
                 <p>Status Ketersediaan: <span style='color:green;'>Tersedia di Rak A2</span></p>
                 <a href='" . url('/perpustakaan/koleksi') . "'>&laquo; Kembali ke Koleksi Buku</a>";
     });
@@ -110,7 +112,7 @@ Route::prefix('klinik')->group(function () {
         // Mengubah tanda strip menjadi spasi dan mengkapitalisasi huruf awal
         $nama_poli_rapi = ucwords(str_replace('-', ' ', $nama_poli));
         return "<h2>Informasi Layanan Klinik</h2>
-                <p>Anda sedang melihat jadwal dan layanan untuk: <b>Poli " . $nama_poli_rapi . "</b></p>
+                <p>Anda sedang melihat jadwal dan layanan untuk: <b>Poli " . e($nama_poli_rapi) . "</b></p>
                 <a href='" . url('/klinik/layanan') . "'>&laquo; Kembali ke Daftar Layanan</a>";
     });
 
@@ -199,3 +201,8 @@ Route::get('/kontak', function () {
 });
 
 Route::get('/tentang', function () { return "Portal Akademik Versi 1.1"; });
+
+Route::prefix('lab-keamanan')->group(function () { 
+    Route::get('/', [KeamananController::class, 'index']); 
+    Route::post('/komentar', [KeamananController::class, 'simpanKomentar']); 
+});
